@@ -123,7 +123,7 @@ export default function MatchNotificationsSetting() {
     const result = await enableMatchNotifications()
     if (result.ok) {
       setStatus('on')
-      setFeedback({ tone: 'ok', text: 'Notifications activées ✅' })
+      setFeedback({ tone: 'ok', text: 'Notifications activées' })
     } else if (result.reason === 'denied') {
       setStatus('denied')
     } else {

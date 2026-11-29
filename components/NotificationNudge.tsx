@@ -70,7 +70,7 @@ export default function NotificationNudge() {
     try {
       const result = await enableMatchNotifications()
       if (result.ok) {
-        setMessage({ tone: 'ok', text: 'Notifications activées ✅' })
+        setMessage({ tone: 'ok', text: 'Notifications activées' })
         window.setTimeout(() => setVisible(false), 2500)
       } else {
         setMessage({ tone: 'error', text: ENABLE_MESSAGES[result.reason] + (result.detail ? ` (${result.detail})` : '') })
