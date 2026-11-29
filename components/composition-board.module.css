@@ -258,3 +258,59 @@
 
 .coach span { color: var(--composition-muted); font-size: 13px; font-weight: 600; letter-spacing: .3em; }
 .coach strong { color: var(--composition-ink); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 30px; font-weight: 400; letter-spacing: .01em; }
+
+/* ---------- Téléphone : mise en page lisible sans zoom (la scène 1202 px reste pour les grands écrans) ---------- */
+.mobile { display: none; padding: 14px 12px 14px; }
+
+@media (max-width: 719px) {
+  .viewport { display: none; }
+  .mobile { display: block; }
+}
+
+.mHead { display: flex; align-items: center; gap: 12px; }
+.mLogo, .mOppLogo {
+  display: flex; flex: none; align-items: center; justify-content: center; overflow: hidden;
+  width: 56px; height: 56px; border-radius: 14px; background: var(--composition-ink);
+}
+.mOppLogo { border-radius: 50%; background: var(--on-brand); }
+.mLogo > span, .mOppLogo > span { width: 100% !important; height: 100% !important; }
+.mLogo img { object-fit: contain !important; }
+.mOppLogo img { object-fit: cover !important; }
+:global(.dark) .mLogo, :global(.dark) .mOppLogo { background: transparent; }
+
+.mKicker { color: var(--composition-gold); font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+.mTitle { margin-top: 2px; color: var(--composition-ink); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 38px; font-weight: 400; line-height: 1; }
+
+.mVs { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--composition-divider); }
+.mVs h3 { color: var(--composition-ink); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 34px; font-weight: 400; line-height: 1; }
+.mVs p { margin-top: 4px; color: var(--composition-muted); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
+.mCourtWrap { margin-top: 14px; margin-bottom: 8px; padding: 10px 10px 34px; border-radius: 16px; background: var(--composition-panel); }
+.mCourt { position: relative; width: 100%; aspect-ratio: 566 / 700; }
+.mCourt svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.mPlayer { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 112px; transform: translate(-50%, -22px); text-align: center; }
+.mNumber {
+  display: flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center;
+  border: 2.5px solid var(--composition-ink); border-radius: 50%; background: var(--composition-gold); color: var(--composition-deep-ink);
+  font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 28px; line-height: 1; padding-top: 2px;
+}
+.mPlayerName {
+  margin-top: 5px; border-radius: 5px; background: var(--composition-ink); color: var(--composition-deep-ink);
+  padding: 4px 6px; font-size: 14px; font-weight: 700; line-height: 1.15; text-transform: uppercase;
+}
+:global(.dark) .mPlayerName { background: var(--composition-gold); color: var(--composition-deep-ink); }
+.mPosition { margin-top: 4px; color: var(--composition-muted); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+:global(.dark) .mPosition { color: var(--composition-gold); }
+
+.mSubsTitle { margin-top: 12px; color: var(--composition-gold); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 34px; font-weight: 400; line-height: 1.1; }
+.mSubs { margin-top: 4px; list-style: none; }
+.mSubs li { display: flex; min-height: 54px; align-items: center; gap: 12px; border-bottom: 1px solid var(--composition-divider); }
+.mBenchNumber { width: 40px; flex: none; padding-top: 3px; color: var(--composition-gold); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 36px; line-height: 1; }
+.mBenchName { min-width: 0; flex: 1; color: var(--composition-ink); font-size: 18px; font-weight: 700; line-height: 1.15; text-transform: uppercase; }
+.mBenchPosition { flex: none; max-width: 40%; color: var(--composition-muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-align: right; text-transform: uppercase; }
+.mEmpty { margin-top: 8px; color: var(--composition-muted); font-size: 15px; }
+
+.mCoach { display: flex; height: 54px; align-items: center; justify-content: space-between; margin-top: 14px; border-radius: 10px; background: var(--composition-panel); padding: 0 16px; }
+.mCoach span { color: var(--composition-muted); font-size: 12px; font-weight: 700; letter-spacing: .28em; }
+.mCoach strong { color: var(--composition-ink); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 28px; font-weight: 400; }
