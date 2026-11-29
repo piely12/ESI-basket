@@ -63,19 +63,16 @@ function stepsFor(device: Device, browser: Browser): { title: string; steps: Rea
         <>Dans Safari, touche <b>Partager</b> <ShareIcon /> (en bas de l’écran).</>,
         <>Fais défiler le menu vers le bas et touche <b>« Sur l’écran d’accueil »</b>.</>,
         <>Touche <b>« Ajouter »</b> en haut à droite.</>,
-        <>Ouvre l’app <b>ESI</b> depuis ton écran d’accueil (pas depuis Safari).</>,
       ],
     }
     return {
       title: 'Sur iPhone (Safari)',
       steps: [
-        <>Touche <b>Partager</b> <ShareIcon /> : le carré avec une flèche vers le haut, en bas de l’écran (en haut sur iPad).</>,
+        <>Touche <b>Partager</b> <ShareIcon /> : le carré avec une flèche vers le haut, en bas de l’écran.</>,
         <>Fais défiler le menu vers le bas et touche <b>« Sur l’écran d’accueil »</b>.</>,
         <>Touche <b>« Ajouter »</b> en haut à droite.</>,
-        <>Ferme Safari, puis ouvre l’app <b>ESI</b> depuis ton écran d’accueil.</>,
-        <>Dans l’app : <b>Réglages</b> › <b>Activer les notifications</b> › <b>Autoriser</b>.</>,
+        <>L’icône <b>ESI</b> apparaît sur ton écran d’accueil.</>,
       ],
-      note: 'Les notifications sur iPhone ne marchent que depuis l’app installée (iOS 16.4 ou plus récent).',
     }
   }
   if (device === 'android') {
@@ -110,7 +107,6 @@ function stepsFor(device: Device, browser: Browser): { title: string; steps: Rea
         <>Touche <DotsIcon /> (les trois points) en haut à droite de Chrome.</>,
         <>Touche <b>« Installer l’application »</b> (parfois « Ajouter à l’écran d’accueil »).</>,
         <>Touche <b>« Installer »</b> pour confirmer.</>,
-        <>L’icône <b>ESI</b> apparaît sur ton écran d’accueil : ouvre l’app, puis <b>Réglages</b> › <b>Activer les notifications</b>.</>,
       ],
       note: 'Si tu as ouvert le lien depuis WhatsApp, Facebook ou Instagram : touche d’abord « … » puis « Ouvrir dans Chrome ».',
     }
