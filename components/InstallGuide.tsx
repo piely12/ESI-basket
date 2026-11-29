@@ -153,7 +153,7 @@ export default function InstallGuide({ canInstallNow = false, onInstall }: { can
   }
 
   if (!info) return <p className="mt-3 text-sm text-muted-foreground">Chargement du guide…</p>
-  if (info.standalone) return <p role="status" className="mt-3 rounded-lg bg-muted p-3 text-sm font-semibold text-foreground">✓ L’application est déjà installée sur cet appareil.</p>
+  if (info.standalone) return <p role="status" className="mt-3 rounded-lg bg-muted p-3 text-sm font-semibold text-foreground">L’application est déjà installée sur cet appareil.</p>
 
   const browser: Browser = device === info.device ? info.browser : device === 'iphone' ? 'safari' : device === 'android' ? 'chrome' : 'chrome'
   const guide = stepsFor(device, browser)
@@ -188,7 +188,7 @@ export default function InstallGuide({ canInstallNow = false, onInstall }: { can
 
       {needsOtherBrowser && (
         <button type="button" onClick={() => void copyLink()} className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground hover:bg-muted">
-          {copied ? 'Lien copié ✓' : 'Copier le lien du site'}
+          {copied ? 'Lien copié' : 'Copier le lien du site'}
         </button>
       )}
     </div>

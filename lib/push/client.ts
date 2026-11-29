@@ -121,7 +121,7 @@ export async function enableMatchNotifications(): Promise<EnableResult> {
   }
   try { sessionStorage.setItem(PUSH_SYNC_KEY, '1') } catch { /* Storage unavailable. */ }
 
-  await registration.showNotification('Notifications activées 🏀', {
+  await registration.showNotification('Notifications activées', {
     body: 'Rappel à 11h chaque jour de match.',
     icon: '/icons/esi-192.png',
     badge: '/icons/esi-192.png',

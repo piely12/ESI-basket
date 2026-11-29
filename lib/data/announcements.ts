@@ -24,7 +24,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
   {
     id: 'actu-j2-victoire-e-projet',
     date: '2026-11-29',
-    title: 'Victoire des Lions 57-34 🦁',
+    title: 'Victoire des Lions 57-34',
     body: 'L’ESI s’impose face à l’E. Projet. MVP : KOUAO Chris-Ivann. Prochain match : ESI - ESMG, samedi 5 décembre.',
     url: '/actualites/victoire-e-projet-revanche',
   },
