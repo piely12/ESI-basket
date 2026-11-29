@@ -12,7 +12,7 @@ export default async function Home() {
   const [nextMatch, lastResult, standings, teams, news] = await Promise.all([
     getNextMatch(), getLastResult(), getStandings(), getTeams(), getPublishedNews(3),
   ])
-  const homeNews = withNewsFallback(news)
+  const homeNews = withNewsFallback(news).slice(0, 3)
   const esiIndex = standings.findIndex((row) => row.team.is_esi)
   const esiStanding = esiIndex >= 0 ? standings[esiIndex] : null
   const record = esiStanding ? `${esiStanding.won}-${esiStanding.lost}` : '—'
