@@ -16,7 +16,7 @@ export default function AuthShell({ title, subtitle, steps, children, footer }: 
   return <main className="auth-page">
     <div className="auth-hero" aria-hidden="true" />
     <div className="relative mx-auto w-full max-w-[440px] px-4 pb-16 pt-8 sm:pt-14">
-      <Link href="/" className="auth-brand" aria-label="The Lions of ESI — accueil">
+      <Link href="/" className="auth-brand" aria-label="The Lions of ESI - accueil">
         <Image src="/icons/esi-192.png" alt="" width={56} height={56} priority className="auth-crest" />
         <span>
           <span className="auth-brand-name">The Lions of ESI</span>

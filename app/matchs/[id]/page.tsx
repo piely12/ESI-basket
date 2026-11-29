@@ -115,7 +115,7 @@ function TeamMatchHistory({ team, matches }: { team: Team; matches: MatchRow[] }
               <span className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-soft)]">{formatMatchDate(historyMatch.scheduled_at, false)}</span>
               <span className="mt-1 flex min-w-0 items-center gap-2"><TeamLogo team={opponentTeam} size={28} /><span className="truncate font-semibold">{opponentTeam.is_esi ? 'ESI' : opponentTeam.name}</span></span>
             </span>
-            <span className="text-right"><span className="block font-display text-2xl tabular-nums text-brand">{teamScore} – {opponentScore}</span><span className={`text-[10px] font-bold uppercase tracking-wider ${tied ? 'text-[var(--ink-soft)]' : won ? 'text-emerald-700' : 'text-brand'}`}>{tied ? 'Nul' : won ? 'Victoire' : 'Défaite'}</span></span>
+            <span className="text-right"><span className="block font-display text-2xl tabular-nums text-brand">{teamScore} - {opponentScore}</span><span className={`text-[10px] font-bold uppercase tracking-wider ${tied ? 'text-[var(--ink-soft)]' : won ? 'text-emerald-700' : 'text-brand'}`}>{tied ? 'Nul' : won ? 'Victoire' : 'Défaite'}</span></span>
           </Link>
         </li>
       })}</ul> : <p className="text-sm text-[var(--ink-soft)]">Aucun résultat précédent enregistré.</p>}

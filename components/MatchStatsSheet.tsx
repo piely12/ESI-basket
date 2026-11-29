@@ -68,7 +68,7 @@ export default function MatchStatsSheet({ stats, mvpPlayerId, roundNumber }: { s
           className="mx-auto block w-full max-w-md overflow-hidden rounded-2xl border border-[var(--line)] shadow-[0_18px_40px_-22px_rgb(40_0_10/55%)] transition hover:border-[var(--gold-500)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold-500)]">
           {/* eslint-disable-next-line @next/next/no-img-element -- affiche déjà optimisée (WebP 540/864), srcSet manuel */}
           <img src={poster.src} srcSet={poster.srcSet} sizes="(min-width: 480px) 448px, 100vw" width={MVP_WIDTH} height={MVP_HEIGHT}
-            alt={`MVP du match : ${fullName(mvp)} — ${mvpLine}`} className="block h-auto w-full" />
+            alt={`MVP du match : ${fullName(mvp)} - ${mvpLine}`} className="block h-auto w-full" />
         </Link> : <Link href={`/equipe/${mvp.player_id}`} className="flex items-center gap-3 rounded-xl border border-[var(--gold-500)]/50 bg-[var(--gold-500)]/10 px-4 py-3 transition hover:border-[var(--gold-500)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold-500)]">
           <span className="shrink-0 rounded-md bg-gold px-2 pb-0.5 pt-1 font-display text-lg leading-none text-gold-foreground">MVP</span>
           <span className="min-w-0 flex-1">

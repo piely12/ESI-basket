@@ -177,7 +177,7 @@ export default function CompositionBoard({
             <ul className={styles.subs} aria-label="Les sept remplaçants">
               {bench.slice(0, 7).map(({ player }) => (
                 <li key={player.id}>
-                  <span className={styles.benchNumber}>{player.jersey_number ?? '—'}</span>
+                  <span className={styles.benchNumber}>{player.jersey_number ?? '-'}</span>
                   <span className={styles.benchName}>{player.first_name} {player.last_name}</span>
                   <span className={styles.benchPosition}>{frenchPosition(player.position) || 'REMPLAÇANT'}</span>
                 </li>
@@ -189,7 +189,7 @@ export default function CompositionBoard({
 
           <div className={styles.coach}>
             <span>COACH</span>
-            <strong>{team.is_esi ? 'SAIH PIELY' : coachName || '—'}</strong>
+            <strong>{team.is_esi ? 'SAIH PIELY' : coachName || '-'}</strong>
           </div>
         </div>
       </div>

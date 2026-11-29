@@ -6,7 +6,7 @@ import { withArticle } from '@/lib/push/match-reminder'
  * Statistiques d'équipe en duel : pour chaque stat, la barre montre la part de
  * chaque équipe et le gagnant du duel est en couleur pleine. Pour les balles
  * perdues, c'est l'équipe qui en a le moins qui gagne. Une équipe dont les
- * stats n'ont pas été relevées affiche « — » et la barre reste neutre.
+ * stats n'ont pas été relevées affiche « - » et la barre reste neutre.
  */
 
 type Side = { value: number | null; detail?: string }
@@ -29,7 +29,7 @@ function DuelRow({ duel }: { duel: Duel }) {
   const awayWins = complete && better(away.value!, home.value!)
   const tie = complete && home.value === away.value
   const fill = (wins: boolean) => (wins || tie ? 'bg-primary' : 'bg-[var(--neutral-bg)]')
-  const shown = (side: Side) => (side.value === null ? '—' : duel.percent ? `${side.value} %` : side.value)
+  const shown = (side: Side) => (side.value === null ? '-' : duel.percent ? `${side.value} %` : side.value)
 
   return (
     <div className="grid gap-1.5">

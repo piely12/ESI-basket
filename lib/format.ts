@@ -20,7 +20,7 @@ export function shortDate(iso: string): string {
 }
 
 export function pct(made: number, attempted: number): string {
-  if (!attempted) return '—'
+  if (!attempted) return '-'
   return `${Math.round((made / attempted) * 100)}%`
 }
 

@@ -79,7 +79,7 @@ function MatchTitle({ match, teamId }: { match: MatchRow; teamId: string }) {
     <div className="flex min-w-0 items-center gap-2 text-sm sm:gap-3">
       <span className={`min-w-0 flex-1 truncate text-right ${match.home_team_id === teamId ? 'font-bold text-brand' : 'text-[var(--ink-soft)]'}`}>{homeName}</span>
       <span className="shrink-0 rounded-md bg-[var(--paper)] px-2 py-1 font-display text-lg text-brand">
-        {hasScore ? `${match.home_score} – ${match.away_score}` : 'VS'}
+        {hasScore ? `${match.home_score} - ${match.away_score}` : 'VS'}
       </span>
       <span className={`min-w-0 flex-1 truncate ${match.away_team_id === teamId ? 'font-bold text-brand' : 'text-[var(--ink-soft)]'}`}>{awayName}</span>
     </div>
@@ -178,7 +178,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl leading-none sm:text-5xl">Bonjour {player.first_name}</h1>
-          <p className="mt-3 text-sm text-on-brand/80">#{player.jersey_number ?? '—'} · {player.position ?? 'Poste à définir'} · {statusLabel}</p>
+          <p className="mt-3 text-sm text-on-brand/80">#{player.jersey_number ?? '-'} · {player.position ?? 'Poste à définir'} · {statusLabel}</p>
         </div>
         <Link href="/equipe" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--gold-500)] px-4 py-2 text-sm font-bold text-[var(--gold-500)] hover:bg-on-brand/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold-deep)]">Voir l’équipe</Link>
       </div>

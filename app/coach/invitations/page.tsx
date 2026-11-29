@@ -17,7 +17,7 @@ export default async function CoachInvitationsPage() {
     admin.from('staff').select('id,first_name,last_name,role').eq('team_id', team.id).in('role', ['coach_adjoint', 'statisticienne']).is('user_id', null),
   ])
   const targets = [
-    ...(players ?? []).map((player) => ({ value: `joueur:${player.id}`, label: `Joueur · #${player.jersey_number ?? '—'} ${player.first_name} ${player.last_name}` })),
+    ...(players ?? []).map((player) => ({ value: `joueur:${player.id}`, label: `Joueur · #${player.jersey_number ?? '-'} ${player.first_name} ${player.last_name}` })),
     ...(staff ?? []).map((person) => ({ value: `staff:${person.id}`, label: `${person.role === 'coach_adjoint' ? 'Coach adjoint' : 'Statisticienne'} · ${person.first_name} ${person.last_name}` })),
   ]
 

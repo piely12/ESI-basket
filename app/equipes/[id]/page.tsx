@@ -28,7 +28,7 @@ export default async function TeamPage({ params, searchParams }: {
   const pointsFor = completedMatches.reduce((sum, match) => sum + (team.id === match.home_team.id ? match.home_score! : match.away_score!), 0)
   const pointsAgainst = completedMatches.reduce((sum, match) => sum + (team.id === match.home_team.id ? match.away_score! : match.home_score!), 0)
   const difference = pointsFor - pointsAgainst
-  const average = (value: number) => played ? (value / played).toFixed(1) : '—'
+  const average = (value: number) => played ? (value / played).toFixed(1) : '-'
   const latestWon = seasonCompletedMatches[0] ? (team.id === seasonCompletedMatches[0].home_team.id
     ? seasonCompletedMatches[0].home_score! > seasonCompletedMatches[0].away_score!
     : seasonCompletedMatches[0].away_score! > seasonCompletedMatches[0].home_score!) : null
@@ -96,13 +96,13 @@ export default async function TeamPage({ params, searchParams }: {
         <section aria-label="Bilan de la saison" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
           <h2 className="col-span-full font-display text-2xl text-brand">Bilan de la saison</h2>
           {[
-            ['Classement', row ? `${row.rank}${row.rank === 1 ? 'er' : 'e'}` : '—'],
+            ['Classement', row ? `${row.rank}${row.rank === 1 ? 'er' : 'e'}` : '-'],
             ['Matchs joués', played], ['Victoires · défaites', `${wins} · ${losses}`],
             ['Points classement', row?.ranking_points ?? 0], ['Points marqués', pointsFor],
             ['Points encaissés', pointsAgainst], ['Différence', difference > 0 ? `+${difference}` : difference],
             ['Victoire', `${played ? Math.round(wins / played * 100) : 0}%`],
             ['Points / match', average(pointsFor)], ['Encaissés / match', average(pointsAgainst)],
-            [latestWon === null ? 'Série' : latestWon ? 'Série de victoires' : 'Série de défaites', latestWon === null ? '—' : currentStreak],
+            [latestWon === null ? 'Série' : latestWon ? 'Série de victoires' : 'Série de défaites', latestWon === null ? '-' : currentStreak],
           ].map(([label, value]) => <div key={label} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3 sm:p-4">
             <p className="font-display text-2xl leading-none text-brand sm:text-3xl">{value}</p>
             <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-[var(--ink-soft)] sm:text-xs">{label}</p>
@@ -146,9 +146,9 @@ export default async function TeamPage({ params, searchParams }: {
                   {[
                     row.pointsPerGame, row.reboundsPerGame, row.assistsPerGame, row.stealsPerGame,
                     row.blocksPerGame, row.turnoversPerGame, row.personalFoulsPerGame,
-                  ].map((value, index) => <td key={index} className="px-3 py-3 tabular-nums">{value === null ? '—' : value.toFixed(1)}</td>)}
-                  <td className="px-3 py-3 tabular-nums">{row.fieldGoalPct === null ? '—' : `${row.fieldGoalPct.toFixed(1)}%`}</td>
-                  {[row.twoPointPct, row.threePointPct, row.freeThrowPct].map((value, index) => <td key={index} className="px-3 py-3 tabular-nums">{value === null ? '—' : `${value.toFixed(1)}%`}</td>)}
+                  ].map((value, index) => <td key={index} className="px-3 py-3 tabular-nums">{value === null ? '-' : value.toFixed(1)}</td>)}
+                  <td className="px-3 py-3 tabular-nums">{row.fieldGoalPct === null ? '-' : `${row.fieldGoalPct.toFixed(1)}%`}</td>
+                  {[row.twoPointPct, row.threePointPct, row.freeThrowPct].map((value, index) => <td key={index} className="px-3 py-3 tabular-nums">{value === null ? '-' : `${value.toFixed(1)}%`}</td>)}
                 </tr>)}</tbody>
               </table>
             </div>

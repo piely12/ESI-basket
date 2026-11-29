@@ -45,7 +45,7 @@ function ShootingRows({ rows }: { rows: { label: string; made: number; attempted
               <span className="font-bold">{row.label}</span>
               <span className="flex items-center gap-2.5">
                 <span className="font-display text-3xl leading-none text-brand tabular-nums">{row.made}/{row.attempted}</span>
-                <span className="min-w-14 rounded-full bg-[var(--neutral-bg)] px-2 py-0.5 text-center text-sm font-bold tabular-nums">{share === null ? '—' : `${share} %`}</span>
+                <span className="min-w-14 rounded-full bg-[var(--neutral-bg)] px-2 py-0.5 text-center text-sm font-bold tabular-nums">{share === null ? '-' : `${share} %`}</span>
               </span>
             </div>
             <span className="block h-2 overflow-hidden rounded-full bg-[var(--neutral-bg)]" aria-hidden="true">
@@ -83,7 +83,7 @@ function ScorePoster({ journey, title }: { journey: SeasonJourney; title: string
           <span className="text-[13px] font-bold tracking-[0.06em]">THE LIONS</span>
         </span>
         <span className="font-display text-6xl leading-[0.9] tabular-nums">
-          {hasScore ? <>{journey.esiScore}<span className="px-1.5 text-[var(--gold-500)]">–</span>{journey.opponentScore}</> : '—'}
+          {hasScore ? <>{journey.esiScore}<span className="px-1.5 text-[var(--gold-500)]">-</span>{journey.opponentScore}</> : '-'}
         </span>
         <span className="grid justify-items-center gap-2">
           <span className="grid size-16 place-items-center rounded-full bg-white/15 px-1 font-display text-xl leading-none">{journey.opponent.slice(0, 5).toUpperCase()}</span>
@@ -193,7 +193,7 @@ export default function PlayerStatsExplorer({ entries, journeys, mvpMatchIds }: 
               <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--ink-soft)]">{title}</p>
               <p className="truncate font-display text-4xl leading-none text-brand">vs {journey.opponent}</p>
             </div>
-            <p className="font-display text-5xl leading-none text-brand tabular-nums">{hasScore ? `${journey.esiScore}–${journey.opponentScore}` : '—'}</p>
+            <p className="font-display text-5xl leading-none text-brand tabular-nums">{hasScore ? `${journey.esiScore}-${journey.opponentScore}` : '-'}</p>
             <div className="col-span-2 flex flex-wrap gap-2">
               {hasScore && <span className={`rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-[0.06em] ${won ? 'bg-[var(--success-bg)] text-[var(--success)]' : 'bg-[var(--danger-bg)] text-[var(--danger)]'}`}>{won ? 'Victoire' : 'Défaite'}</span>}
               {mvpMatchIds.includes(journey.matchId) && <span className="rounded-full bg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-[0.06em] text-gold-foreground">MVP du match</span>}

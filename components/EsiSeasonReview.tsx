@@ -48,7 +48,7 @@ export default function EsiSeasonReview({ data, standings }: { data: TeamPageDat
   const losses = played - wins
   const pointsFor = results.reduce((total, result) => total + result.mine, 0)
   const pointsAgainst = results.reduce((total, result) => total + result.theirs, 0)
-  const perMatch = (value: number) => (played ? formatAverage(value / played) : '—')
+  const perMatch = (value: number) => (played ? formatAverage(value / played) : '-')
   const row = standings.find((item) => item.team_id === team.id)
   const chart = marginChart(results.map((result) => result.mine - result.theirs))
 
@@ -82,7 +82,7 @@ export default function EsiSeasonReview({ data, standings }: { data: TeamPageDat
                 </p>}
               </div>
               <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/20 text-center">
-                {([['Marqués', perMatch(pointsFor), false], ['Encaissés', perMatch(pointsAgainst), false], ['Écart', played ? signed((pointsFor - pointsAgainst) / played, 1) : '—', true]] as const).map(([label, value, gold]) => (
+                {([['Marqués', perMatch(pointsFor), false], ['Encaissés', perMatch(pointsAgainst), false], ['Écart', played ? signed((pointsFor - pointsAgainst) / played, 1) : '-', true]] as const).map(([label, value, gold]) => (
                   <div key={label} className="bg-black/15 px-1.5 py-2.5">
                     <dd className={`font-display text-3xl leading-none tabular-nums ${gold ? 'text-[var(--gold-500)]' : ''}`}>{value}</dd>
                     <dt className="text-[11px] font-bold uppercase tracking-[0.08em] opacity-80">{label}</dt>
@@ -169,7 +169,7 @@ export default function EsiSeasonReview({ data, standings }: { data: TeamPageDat
                     <span className="block text-sm text-[var(--ink-soft)]">{result.match.round_number ? `Journée ${result.match.round_number} · ` : ''}Terminé</span>
                   </span>
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-[0.06em] ${badge(result.won)}`}>{result.won ? 'V' : 'D'}</span>
-                  <span className="font-display text-2xl leading-none text-brand tabular-nums">{result.mine}–{result.theirs}</span>
+                  <span className="font-display text-2xl leading-none text-brand tabular-nums">{result.mine}-{result.theirs}</span>
                   <span aria-hidden="true" className="text-xl text-[var(--ink-soft)]">›</span>
                 </Link>
               ))}
