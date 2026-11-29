@@ -8,18 +8,6 @@
   font-family: var(--font-barlow), "Segoe UI", Arial, sans-serif;
 }
 
-.boardTitle {
-  border-bottom: 1px solid var(--composition-divider);
-  padding: 12px 12px 10px;
-  color: var(--composition-gold);
-  font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif;
-  font-size: clamp(24px, 4.4vw, 46px);
-  font-weight: 400;
-  letter-spacing: .14em;
-  line-height: 1;
-  text-align: center;
-}
-
 .viewport {
   position: relative;
   width: min(100%, 1202px);
@@ -142,8 +130,8 @@
 
 .number {
   display: flex;
-  width: 68px;
-  height: 68px;
+  width: 60px;
+  height: 60px;
   flex: none;
   align-items: center;
   justify-content: center;
@@ -152,19 +140,19 @@
   background: var(--composition-gold);
   color: var(--composition-deep-ink);
   font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif;
-  font-size: 48px;
+  font-size: 43px;
   line-height: 1;
   padding-top: 2px;
 }
 
 .playerName {
-  margin-top: 9px;
+  margin-top: 6px;
   width: max-content;
   border-radius: 6px;
   background: var(--composition-ink);
   color: var(--composition-deep-ink);
-  padding: 7px 12px;
-  font-size: 27px;
+  padding: 3px 8px;
+  font-size: 25px;
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
@@ -177,9 +165,9 @@
 }
 
 .position {
-  margin-top: 9px;
+  margin-top: 6px;
   color: var(--composition-muted);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;

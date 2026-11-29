@@ -14,11 +14,11 @@ const frenchPosition = (position: string | null | undefined) =>
   (position ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').trim()
 
 const PLAYER_POSITIONS: Record<string, { left: number; top: number }> = {
-  ailier_fort: { left: 141, top: 86 },
-  pivot: { left: 461, top: 86 },
-  ailier: { left: 140, top: 274 },
-  arriere: { left: 462, top: 274 },
-  meneur: { left: 301, top: 404 },
+  ailier_fort: { left: 150, top: 84 },
+  pivot: { left: 452, top: 84 },
+  ailier: { left: 162, top: 262 },
+  arriere: { left: 440, top: 262 },
+  meneur: { left: 301, top: 392 },
 }
 
 export default function CompositionBoard({
@@ -72,12 +72,12 @@ export default function CompositionBoard({
   }, [])
 
   return (
+    <>
+    <h2 className="mb-3 font-display text-3xl text-brand">Composition d’équipe</h2>
     <article
       className={styles.board}
       aria-label={`Composition de ${team.name} contre ${opponent.name}`}
     >
-      <h2 className={styles.boardTitle}>COMPOSITION D&apos;ÉQUIPE</h2>
-
       <div className={styles.viewport} ref={viewportRef}>
         <div className={styles.scene} ref={sceneRef}>
           <div className={styles.homeLogo}>
@@ -194,5 +194,6 @@ export default function CompositionBoard({
         </div>
       </div>
     </article>
+    </>
   )
 }
