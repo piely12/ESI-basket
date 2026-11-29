@@ -67,7 +67,7 @@ function EsiCard({ match, large }: { match: MatchRow; large: boolean }) {
       </div>
 
       <div className={`${styles.score} ${played ? styles.played : ''}`} aria-label={played ? `Score ${match.home_score} à ${match.away_score}` : 'Match à venir'}>
-        {played ? <span><b className={homeWon ? styles.winner : ''}>{match.home_score}</b><i>–</i><b className={awayWon ? styles.winner : ''}>{match.away_score}</b></span> : <span>VS</span>}
+        {played ? <span><b className={homeWon ? styles.winner : ''}>{match.home_score}</b><i>-</i><b className={awayWon ? styles.winner : ''}>{match.away_score}</b></span> : <span>VS</span>}
       </div>
 
       <div className={styles.details}>
@@ -92,7 +92,7 @@ function OtherCard({ match, compact = false }: { match: MatchRow; compact?: bool
       </div>
       <div className={styles.otherTeams}>
         <TeamSide team={match.home_team} large={false} />
-        <div className={styles.otherScore}>{played ? <>{match.home_score}–{match.away_score}</> : 'VS'}</div>
+        <div className={styles.otherScore}>{played ? <>{match.home_score}-{match.away_score}</> : 'VS'}</div>
         <TeamSide team={match.away_team} large={false} right />
       </div>
       {match.round_number && <div className={styles.otherRound}>Journée {match.round_number}</div>}

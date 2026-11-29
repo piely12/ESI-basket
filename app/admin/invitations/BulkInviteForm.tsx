@@ -156,7 +156,7 @@ export default function BulkInviteForm({ profiles }: { profiles: Profile[] }) {
       <ul className="mt-3 divide-y divide-[var(--line)] text-sm">
         {linked.map((profile) => <li key={profile.ref} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2.5">
           <span className="font-semibold text-[var(--ink)]">{profile.label}</span>
-          <span className="text-[var(--ink-soft)]">{profile.email ?? '—'} · {profile.status}</span>
+          <span className="text-[var(--ink-soft)]">{profile.email ?? '-'} · {profile.status}</span>
         </li>)}
       </ul>
     </section>}

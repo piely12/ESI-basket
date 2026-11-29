@@ -49,12 +49,12 @@ export default function PlayerCardVisual({ player, variant = 'profile' }: { play
         <div aria-hidden="true" className="absolute inset-y-0 left-0 z-20 w-1.5 bg-gradient-to-b from-[var(--gold-500)] to-[var(--gold-deep)]" />
         <div aria-hidden="true" className="absolute bottom-0 left-1.5 right-0 z-20 h-[3px] bg-gradient-to-r from-[var(--gold-500)] to-transparent" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-1 -top-3 z-[3] select-none font-display text-[7rem] leading-none text-[var(--gold-500)]/15 sm:text-[8rem]">
-          {card.jersey_number ?? '—'}
+          {card.jersey_number ?? '-'}
         </div>
         {compactPhoto && <div className="absolute inset-y-0 right-0 z-[2] w-[58%] [mask-image:linear-gradient(to_right,transparent_0%,black_42%)]">{compactPhoto}</div>}
 
         <div className="absolute inset-y-2.5 left-3 z-10 flex w-[72%] flex-col sm:inset-y-3 sm:left-[26px] sm:w-[min(300px,78%)]">
-          <div className="font-display text-[2.25rem] leading-none text-[var(--gold-500)] sm:text-[3.25rem]">#{card.jersey_number ?? '—'}</div>
+          <div className="font-display text-[2.25rem] leading-none text-[var(--gold-500)] sm:text-[3.25rem]">#{card.jersey_number ?? '-'}</div>
           <div className="absolute left-0 top-1/2 max-w-full -translate-y-1/2 pr-2">
             <p className="truncate text-[10px] font-semibold uppercase leading-tight tracking-[0.18em] text-[var(--player-card-first-name)] sm:text-sm sm:tracking-[0.25em]">{card.first_name}</p>
             <h2 className="mt-1 truncate font-display text-[1.7rem] uppercase leading-[0.95] tracking-wide text-on-brand sm:text-[2.625rem]">{card.last_name}</h2>
@@ -74,7 +74,7 @@ export default function PlayerCardVisual({ player, variant = 'profile' }: { play
 
   return (
     <article className={styles.card}>
-      <span aria-hidden="true" className={styles.watermark}>{card.jersey_number ?? '—'}</span>
+      <span aria-hidden="true" className={styles.watermark}>{card.jersey_number ?? '-'}</span>
       <div aria-hidden="true" className={styles.arch} />
       <div aria-hidden={!card.photo_url} className={styles.portrait}>
         {photo ?? <div className={styles.placeholder}>
@@ -90,7 +90,7 @@ export default function PlayerCardVisual({ player, variant = 'profile' }: { play
       </div>
 
       <div className={styles.content}>
-        <p className={styles.number}>#{card.jersey_number ?? '—'}</p>
+        <p className={styles.number}>#{card.jersey_number ?? '-'}</p>
         <div className={styles.identity}>
           <p className={styles.familyName}>{card.first_name}</p>
           <h2 className={styles.firstName}>{card.last_name}</h2>

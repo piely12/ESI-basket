@@ -43,7 +43,7 @@ export default function PublicNav() {
     <>
       <header className="public-header">
         <div className="public-header-inner">
-          <Link href="/" className="public-header-team" aria-label="The Lions of ESI — accueil">
+          <Link href="/" className="public-header-team" aria-label="The Lions of ESI - accueil">
             <Image src="/logos/esi.png" alt="" width={50} height={48} priority />
             <span className="truncate">THE LIONS OF ESI</span>
           </Link>

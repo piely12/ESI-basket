@@ -3,7 +3,7 @@ export const news = [
     id: 'victoire-estp',
     tag: 'MATCH',
     title: "Victoire de caractère à l'extérieur face à l'ESTP",
-    body: "Les Lions s'imposent 64–61 au terme d'un money-time maîtrisé.",
+    body: "Les Lions s'imposent 64-61 au terme d'un money-time maîtrisé.",
   },
   {
     id: 'mvp-kouassi-famien',

@@ -1,10 +1,10 @@
 // Bilan de saison : calculs d'affichage purs (écarts de points, signe).
 
-/** « +8,8 », « −4 », « 0 » : signe typographique et virgule française. */
+/** « +8,8 », « -4 », « 0 » : signe typographique et virgule française. */
 export function signed(value: number, decimals = 0): string {
   const text = Math.abs(value).toFixed(decimals).replace('.', ',')
   if (value > 0) return `+${text}`
-  if (value < 0) return `−${text}`
+  if (value < 0) return `-${text}`
   return text
 }
 

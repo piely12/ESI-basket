@@ -7,7 +7,7 @@ const logoFiles: Record<string, string> = {
   ep: '/logos/ep.png', estp: '/logos/estp.png',
 }
 
-/** Team logos are served as light 256 px WebP files (about 10 KB instead of 100–160 KB). */
+/** Team logos are served as light 256 px WebP files (about 10 KB instead of 100-160 KB). */
 const lightLogo = (src: string) => (src.startsWith('/logos/') && src.endsWith('.png') ? `${src.slice(0, -4)}.webp` : src)
 
 export function teamLogoSrc(team: Team) {

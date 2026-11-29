@@ -72,7 +72,7 @@ export async function getAdminAccountData() {
     id: player.id,
     kind: 'joueur',
     name: `${player.first_name} ${player.last_name}`,
-    label: `N°${player.jersey_number ?? '—'} · ${player.first_name} ${player.last_name}`,
+    label: `N°${player.jersey_number ?? '-'} · ${player.first_name} ${player.last_name}`,
     role: 'joueur',
     email: player.user_id ? emailById.get(player.user_id) ?? null : null,
     userId: player.user_id,

@@ -15,7 +15,7 @@ export default async function Home() {
   const homeNews = withNewsFallback(news).slice(0, 3)
   const esiIndex = standings.findIndex((row) => row.team.is_esi)
   const esiStanding = esiIndex >= 0 ? standings[esiIndex] : null
-  const record = esiStanding ? `${esiStanding.won}-${esiStanding.lost}` : '—'
+  const record = esiStanding ? `${esiStanding.won}-${esiStanding.lost}` : '-'
   const rank = esiStanding?.rank ?? null
 
   return (
@@ -27,7 +27,7 @@ export default async function Home() {
           <p className="home-hero-kicker">SAISON 2026-2027</p>
           <h1 className="home-hero-title">WE ARE<span>THE LIONS.</span></h1>
           <div className="home-hero-stats">
-            <div><b>{rank ? <>{rank}<sup>e</sup></> : '—'}</b><small>Classement</small></div>
+            <div><b>{rank ? <>{rank}<sup>e</sup></> : '-'}</b><small>Classement</small></div>
             <div><b>{record}</b><small>Bilan</small></div>
             <div><b>17</b><small>Lions</small></div>
           </div>
