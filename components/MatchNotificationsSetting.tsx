@@ -191,12 +191,14 @@ export default function MatchNotificationsSetting() {
     </button>}
 
     {status === 'ios-install' && <div className="mt-4 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3.5">
-      <p className="text-sm font-semibold text-[var(--ink)]">Sur iPhone, installe d’abord l’app :</p>
+      <p className="text-sm font-semibold text-[var(--ink)]">Sur iPhone, les notifications marchent depuis l’app installée :</p>
       <Steps items={[
-        <>Touche <b>Partager</b> <ShareIcon /> › <b>Sur l’écran d’accueil</b></>,
-        <>Ouvre l’app › <b>Réglages</b> › <b>Activer</b></>,
+        <>Dans Safari, touche <b>Partager</b> <ShareIcon /> (en bas de l’écran).</>,
+        <>Fais défiler le menu et touche <b>« Sur l’écran d’accueil »</b>, puis <b>« Ajouter »</b>.</>,
+        <>Ferme Safari et ouvre l’app <b>ESI</b> depuis ton écran d’accueil.</>,
+        <>Dans l’app : <b>Réglages</b> › <b>Activer les notifications</b> › <b>Autoriser</b>.</>,
       ]} />
-      <p className="mt-3 text-xs text-[var(--ink-soft)]">iOS 16.4 minimum.</p>
+      <p className="mt-3 text-xs text-[var(--ink-soft)]">Nécessite iOS 16.4 ou plus récent. <a href="#installer" className="font-semibold underline underline-offset-2">Voir le guide détaillé</a></p>
     </div>}
 
     {status === 'denied' && <div className="mt-4 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3.5">
