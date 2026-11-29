@@ -46,20 +46,9 @@
 .homeLogo img { object-fit: contain !important; }
 :global(.dark) .homeLogo { background: transparent; }
 
-.kicker {
-  position: absolute;
-  top: 44px;
-  left: 163px;
-  color: var(--composition-gold);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: .34em;
-  text-transform: uppercase;
-}
-
 .title {
   position: absolute;
-  top: 58px;
+  top: 42px;
   left: 160px;
   color: var(--composition-ink);
   font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif;
@@ -151,20 +140,22 @@
   background: var(--composition-gold);
   color: var(--composition-deep-ink);
   font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif;
-  font-size: 42px;
+  font-size: 43px;
   line-height: 1;
   padding-top: 2px;
 }
 
 .playerName {
-  margin-top: 11px;
-  border-radius: 4px;
+  margin-top: 6px;
+  width: max-content;
+  border-radius: 6px;
   background: var(--composition-ink);
   color: var(--composition-deep-ink);
-  padding: 6px 10px;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1;
+  padding: 3px 8px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -174,11 +165,11 @@
 }
 
 .position {
-  margin-top: 11px;
+  margin-top: 6px;
   color: var(--composition-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .22em;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .18em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -212,23 +203,23 @@
 }
 
 .benchNumber {
-  width: 58px;
+  width: 62px;
   flex: none;
   padding-top: 3px;
   color: var(--composition-gold);
   font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif;
-  font-size: 44px;
+  font-size: 48px;
   line-height: 1;
 }
 
-.benchName { color: var(--composition-ink); font-size: 24px; font-weight: 600; white-space: nowrap; }
+.benchName { color: var(--composition-ink); font-size: 30px; font-weight: 700; white-space: nowrap; }
 
 .benchPosition {
   margin-left: auto;
   color: var(--composition-muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .2em;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .14em;
   text-align: right;
   text-transform: uppercase;
   white-space: nowrap;
@@ -244,11 +235,11 @@
 
 .coach {
   position: absolute;
-  top: 697px;
+  top: 690px;
   left: 676px;
   display: flex;
   width: 488px;
-  height: 61px;
+  height: 70px;
   align-items: center;
   justify-content: space-between;
   border-radius: 10px;
@@ -256,5 +247,5 @@
   padding: 0 18px 0 17px;
 }
 
-.coach span { color: var(--composition-muted); font-size: 13px; font-weight: 600; letter-spacing: .3em; }
-.coach strong { color: var(--composition-ink); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 30px; font-weight: 400; letter-spacing: .01em; }
+.coach span { color: var(--composition-muted); font-size: 22px; font-weight: 700; letter-spacing: .22em; }
+.coach strong { color: var(--composition-ink); font-family: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif; font-size: 44px; font-weight: 400; letter-spacing: .01em; }

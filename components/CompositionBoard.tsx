@@ -9,12 +9,16 @@ import styles from './composition-board.module.css'
 
 const SCENE_WIDTH = 1202
 
+// Postes affichés en français uniquement : « Meneur (PG) » devient « Meneur ».
+const frenchPosition = (position: string | null | undefined) =>
+  (position ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').trim()
+
 const PLAYER_POSITIONS: Record<string, { left: number; top: number }> = {
-  ailier_fort: { left: 141, top: 86 },
-  pivot: { left: 461, top: 86 },
-  ailier: { left: 104, top: 274 },
-  arriere: { left: 498, top: 274 },
-  meneur: { left: 301, top: 396 },
+  ailier_fort: { left: 150, top: 84 },
+  pivot: { left: 452, top: 84 },
+  ailier: { left: 162, top: 262 },
+  arriere: { left: 440, top: 262 },
+  meneur: { left: 301, top: 392 },
 }
 
 export default function CompositionBoard({
@@ -68,6 +72,8 @@ export default function CompositionBoard({
   }, [])
 
   return (
+    <>
+    <h2 className="mb-3 font-display text-3xl text-brand">Composition d’équipe</h2>
     <article
       className={styles.board}
       aria-label={`Composition de ${team.name} contre ${opponent.name}`}
@@ -77,8 +83,6 @@ export default function CompositionBoard({
           <div className={styles.homeLogo}>
             <TeamLogo team={team} size={92} />
           </div>
-
-          <p className={styles.kicker}>Composition d&apos;équipe</p>
 
           <h2 className={styles.title}>
             {team.is_esi ? 'THE LIONS OF ESI' : team.name}
@@ -175,7 +179,7 @@ export default function CompositionBoard({
                 <li key={player.id}>
                   <span className={styles.benchNumber}>{player.jersey_number ?? '—'}</span>
                   <span className={styles.benchName}>{player.first_name} {player.last_name}</span>
-                  <span className={styles.benchPosition}>{player.position || 'REMPLAÇANT'}</span>
+                  <span className={styles.benchPosition}>{frenchPosition(player.position) || 'REMPLAÇANT'}</span>
                 </li>
               ))}
             </ul>
@@ -190,5 +194,6 @@ export default function CompositionBoard({
         </div>
       </div>
     </article>
+    </>
   )
 }
