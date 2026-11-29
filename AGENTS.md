@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Notifications aux abonnés (actualités, stats)
+
+Suivre `docs/regles-notifications.md`. Rien n’est envoyé sans le code « ESI BASKET » de l’utilisateur : ajouter une actualité ne déclenche jamais de notification. Pour un match, deux notifications séparées (résultat, puis MVP en points/rebonds/passes), après avoir vérifié le score et les stats.
