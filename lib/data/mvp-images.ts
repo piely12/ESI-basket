@@ -4,6 +4,7 @@
 // ESI joue un seul match par journée : la journée suffit à retrouver le match.
 const MVP_FILES: Record<number, string> = {
   1: 'mvp_j1_amon_loic',
+  2: 'mvp_j2_kouao_chris_ivann',
 }
 
 export const MVP_WIDTH = 864
