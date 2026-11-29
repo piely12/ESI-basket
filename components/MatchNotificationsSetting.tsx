@@ -191,12 +191,8 @@ export default function MatchNotificationsSetting() {
     </button>}
 
     {status === 'ios-install' && <div className="mt-4 rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3.5">
-      <p className="text-sm font-semibold text-[var(--ink)]">Sur iPhone, installe d’abord l’app :</p>
-      <Steps items={[
-        <>Touche <b>Partager</b> <ShareIcon /> › <b>Sur l’écran d’accueil</b></>,
-        <>Ouvre l’app › <b>Réglages</b> › <b>Activer</b></>,
-      ]} />
-      <p className="mt-3 text-xs text-[var(--ink-soft)]">iOS 16.4 minimum.</p>
+      <p className="text-sm font-semibold text-[var(--ink)]">Sur iPhone, ajoute d’abord l’app à l’écran d’accueil.</p>
+      <p className="mt-2 text-sm text-[var(--ink-soft)]">Ouvre-la ensuite depuis l’icône ESI, puis reviens ici pour activer les notifications. <a href="#installer" className="font-semibold underline underline-offset-2">Voir comment faire</a></p>
     </div>}
 
     {status === 'denied' && <div className="mt-4 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-bg)] p-3.5">

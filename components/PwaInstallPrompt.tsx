@@ -87,7 +87,7 @@ export default function PwaInstallPrompt() {
         </div>
         <button type="button" onClick={dismiss} aria-label="Fermer cette proposition" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-lg text-muted-foreground hover:bg-muted">×</button>
       </div>
-      {help && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Sur iPhone ou iPad, dans Safari, touche Partager puis « Sur l’écran d’accueil ». Sur Android, ouvre le menu du navigateur et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>}
+      {help && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">iPhone (Safari) : touche Partager <span aria-hidden="true">⬆︎</span>, puis « Sur l’écran d’accueil » et « Ajouter ». Android (Chrome) : touche le menu ⋮ puis « Installer l’application ». <a href="/reglages#installer" className="font-semibold text-brand underline underline-offset-2">Guide détaillé</a></p>}
       <button type="button" onClick={() => void install()} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground">
         {promptEvent ? 'Installer' : help ? 'Masquer les instructions' : <>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
