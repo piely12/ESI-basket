@@ -9,12 +9,16 @@ import styles from './composition-board.module.css'
 
 const SCENE_WIDTH = 1202
 
+// Postes affichés en français uniquement : « Meneur (PG) » devient « Meneur ».
+const frenchPosition = (position: string | null | undefined) =>
+  (position ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').trim()
+
 const PLAYER_POSITIONS: Record<string, { left: number; top: number }> = {
   ailier_fort: { left: 141, top: 86 },
   pivot: { left: 461, top: 86 },
-  ailier: { left: 104, top: 274 },
-  arriere: { left: 498, top: 274 },
-  meneur: { left: 301, top: 396 },
+  ailier: { left: 140, top: 274 },
+  arriere: { left: 462, top: 274 },
+  meneur: { left: 301, top: 404 },
 }
 
 export default function CompositionBoard({
@@ -72,13 +76,13 @@ export default function CompositionBoard({
       className={styles.board}
       aria-label={`Composition de ${team.name} contre ${opponent.name}`}
     >
+      <h2 className={styles.boardTitle}>COMPOSITION D&apos;ÉQUIPE</h2>
+
       <div className={styles.viewport} ref={viewportRef}>
         <div className={styles.scene} ref={sceneRef}>
           <div className={styles.homeLogo}>
             <TeamLogo team={team} size={92} />
           </div>
-
-          <p className={styles.kicker}>Composition d&apos;équipe</p>
 
           <h2 className={styles.title}>
             {team.is_esi ? 'THE LIONS OF ESI' : team.name}
@@ -175,7 +179,7 @@ export default function CompositionBoard({
                 <li key={player.id}>
                   <span className={styles.benchNumber}>{player.jersey_number ?? '—'}</span>
                   <span className={styles.benchName}>{player.first_name} {player.last_name}</span>
-                  <span className={styles.benchPosition}>{player.position || 'REMPLAÇANT'}</span>
+                  <span className={styles.benchPosition}>{frenchPosition(player.position) || 'REMPLAÇANT'}</span>
                 </li>
               ))}
             </ul>
