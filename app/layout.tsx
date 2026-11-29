@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from 'next/headers'
+import { after } from 'next/server'
+import { deliverPendingAnnouncements } from '@/lib/push/announcements'
 import Script from 'next/script'
 import SplashScreen from '@/components/SplashScreen'
 import PwaInstallPrompt from '@/components/PwaInstallPrompt'
@@ -18,6 +20,8 @@ export const viewport: Viewport = { themeColor: 'oklch(0.3514 0.1269 16.8)' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get('x-nonce') ?? undefined
+  // Announcements waiting to be sent leave after this page is served (once).
+  after(deliverPendingAnnouncements)
   return (
     <html lang="fr" className={`${barlow.variable} ${bebasNeue.variable} ${jakartaSans.variable} ${permanentMarker.variable}`} suppressHydrationWarning>
       <head>
