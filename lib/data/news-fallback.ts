@@ -2,6 +2,22 @@ import type { PublishedNews } from '@/lib/data/public'
 
 export const fallbackNews: PublishedNews[] = [
   {
+    id: 'esi-esmg-duel-des-surcotes',
+    category: 'Prochain match',
+    title: 'ESI - ESMG : le duel des surcotés',
+    excerpt: 'DOKUYO contre KOUAO : deux joueurs désignés par les sondages comme les plus surcotés de la compétition. Rendez-vous à 20h au Gymnase du Sud.',
+    body: [
+      'Le Gymnase du Sud s’apprête à accueillir un duel particulier…',
+      '**DOKUYO contre KOUAO.** Deux joueurs pointés du doigt par les sondages comme les plus surcotés de la compétition.',
+      '**RENDEZ-VOUS À 20H pour ce match !**',
+      'Le programme de la journée 3, samedi 5 décembre 2026 :',
+      '17h · ESCPE - ESTP\n18h · ESCAE - ESA\n19h · E. Projet - EPGE\n20h · **ESI - ESMG**',
+      '**THE LIONS OF ESI - WE PLAY TO WIN.**',
+    ].join('\n\n'),
+    cover_url: null,
+    published_at: null,
+  },
+  {
     id: 'victoire-e-projet-revanche',
     category: 'Match',
     title: 'L’ESI s’impose 57-34 face à l’E. Projet : la revanche est là',
@@ -28,15 +44,6 @@ export const fallbackNews: PublishedNews[] = [
       'Saluons aussi la performance de **KONAN Loukou**, alias L’kson.jr, qui termine le match avec un double-double : **10 points et 13 rebonds**.',
       'Une victoire 57-34 portée par des leaders sur le terrain et par un vrai esprit collectif.',
     ].join('\n\n'),
-    cover_url: null,
-    published_at: null,
-  },
-  {
-    id: 'home-news-next',
-    category: 'Prochain match',
-    title: 'ESI - ESMG, samedi 5 décembre',
-    excerpt: 'Coup d’envoi à 20h. Venez soutenir les Lions !',
-    body: '',
     cover_url: null,
     published_at: null,
   },

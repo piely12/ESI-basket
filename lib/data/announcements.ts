@@ -28,4 +28,12 @@ export const ANNOUNCEMENTS: Announcement[] = [
     body: 'L’ESI s’impose face à l’E. Projet. MVP : KOUAO Chris-Ivann. Prochain match : ESI - ESMG, samedi 5 décembre.',
     url: '/actualites/victoire-e-projet-revanche',
   },
+  {
+    id: 'actu-j3-duel-des-surcotes',
+    date: '2026-12-04',
+    title: 'LE DUEL DES SURCOTÉS.',
+    body: 'DOKUYO contre KOUAO. Rendez-vous demain à 20h au Gymnase du Sud.',
+    url: '/actualites/esi-esmg-duel-des-surcotes',
+    notBefore: '2026-12-04T21:00:00Z',
+  },
 ]
