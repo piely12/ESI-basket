@@ -20,17 +20,29 @@ function due(announcement: Announcement, now: number) {
   return !announcement.notBefore || Date.parse(announcement.notBefore) <= now
 }
 
-type Device = { id: string; endpoint: string; p256dh: string; auth: string }
+type Device = { id: string; endpoint: string; p256dh: string; auth: string; user_id: string | null }
 
 async function allDevices(admin: ReturnType<typeof createAdminClient>) {
   const devices: Device[] = []
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await admin.from('match_reminder_subscriptions')
-      .select('id,endpoint,p256dh,auth').order('id').range(from, from + PAGE - 1)
+      .select('id,endpoint,p256dh,auth,user_id').order('id').range(from, from + PAGE - 1)
     if (error) throw error
     devices.push(...(data ?? []))
     if (!data || data.length < PAGE) return devices
   }
+}
+
+/** Accounts of the players called up for a match (published composition). */
+async function calledUpAccounts(admin: ReturnType<typeof createAdminClient>, matchId: string) {
+  const { data, error } = await admin.from('match_rosters')
+    .select('player:players(user_id)').eq('match_id', matchId).eq('is_called_up', true)
+  if (error) throw error
+  const ids = (data ?? []).map((row) => {
+    const player = row.player as { user_id: string | null } | { user_id: string | null }[] | null
+    return (Array.isArray(player) ? player[0] : player)?.user_id ?? null
+  })
+  return new Set(ids.filter((id): id is string => !!id))
 }
 
 /**
@@ -64,7 +76,15 @@ export async function deliverPendingAnnouncements() {
       handled.add(announcement.id)
 
       const payload = JSON.stringify({ title: announcement.title, body: announcement.body, url: announcement.url })
-      const devices = await allDevices(admin)
+      let devices = await allDevices(admin)
+      const audience = announcement.audience
+      if (audience) {
+        const called = await calledUpAccounts(admin, audience.matchId)
+        devices = devices.filter((device) => {
+          const isCalled = !!device.user_id && called.has(device.user_id)
+          return audience.only === 'called-up' ? isCalled : !isCalled
+        })
+      }
       let sent = 0
       for (let index = 0; index < devices.length; index += CONCURRENCY) {
         await Promise.all(devices.slice(index, index + CONCURRENCY).map(async (device) => {
