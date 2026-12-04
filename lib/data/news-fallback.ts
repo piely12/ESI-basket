@@ -10,8 +10,6 @@ export const fallbackNews: PublishedNews[] = [
       'Le Gymnase du Sud s’apprête à accueillir un duel particulier…',
       '**DOKUYO contre KOUAO.** Deux joueurs pointés du doigt par les sondages comme les plus surcotés de la compétition.',
       '**RENDEZ-VOUS À 20H pour ce match !**',
-      'Le programme de la journée 3, samedi 5 décembre 2026 :',
-      '17h · ESCPE - ESTP\n18h · ESCAE - ESA\n19h · E. Projet - EPGE\n20h · **ESI - ESMG**',
       '**THE LIONS OF ESI - WE PLAY TO WIN.**',
     ].join('\n\n'),
     cover_url: null,
