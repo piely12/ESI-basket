@@ -59,4 +59,11 @@ export const ANNOUNCEMENTS: Announcement[] = [
     notBefore: '2026-12-04T21:10:00Z',
     audience: { matchId: 'aa5e398f-956d-4394-9ff6-39fcd33b95fe', only: 'others' },
   },
+  {
+    id: 'actu-j3-premiere-defaite',
+    date: '2026-12-08',
+    title: 'Première défaite de l’ESI BASKET',
+    body: 'Les Lions s’inclinent 47-36 face à l’ESMG. Touche pour lire l’article.',
+    url: '/actualites/premiere-defaite-esmg',
+  },
 ]
