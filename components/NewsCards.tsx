@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { PublishedNews } from '@/lib/data/public'
 
@@ -11,6 +12,7 @@ export default function NewsCards({ items }: { items: PublishedNews[] }) {
       {items.map((item) => {
         const card = (
           <>
+            {item.cover_url && <Image src={item.cover_url} alt="" width={640} height={400} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="-mx-5 -mt-5 mb-4 aspect-[16/10] w-[calc(100%+2.5rem)] max-w-none rounded-t-xl object-cover" />}
             <span className="inline-flex self-start rounded-md bg-gold px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gold-foreground">
               {item.category || 'Actualité'}
             </span>

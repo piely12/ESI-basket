@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import PublicNav from '@/components/PublicNav'
@@ -23,6 +24,7 @@ export default async function ActualitePage({ params }: { params: Promise<{ id: 
           <h1 className="mt-4 font-display text-4xl uppercase leading-[1.02] text-brand sm:text-5xl">{item.title}</h1>
           {date && <p className="mt-2 text-sm text-muted-foreground">{date}</p>}
           <div aria-hidden="true" className="my-5 h-1 w-16 rounded bg-gold" />
+          {item.cover_url && <Image src={item.cover_url} alt={item.title} width={1280} height={960} sizes="(min-width: 672px) 640px, 100vw" priority className="mb-6 h-auto w-full rounded-xl" />}
           <NewsBody body={item.body} />
         </article>
       </main>
