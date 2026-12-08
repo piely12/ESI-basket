@@ -66,4 +66,11 @@ export const ANNOUNCEMENTS: Announcement[] = [
     body: 'Les Lions s’inclinent 47-36 face à l’ESMG. Touche pour lire l’article.',
     url: '/actualites/premiere-defaite-esmg',
   },
+  {
+    id: 'actu-jeu-4-images-1-mot',
+    date: '2026-12-08',
+    title: '4 images et 1 mot 🧩',
+    body: 'Trouveras-tu le mot ? Touche pour jouer.',
+    url: '/actualites/4-images-1-mot',
+  },
 ]
