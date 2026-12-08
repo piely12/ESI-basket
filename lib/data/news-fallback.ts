@@ -17,20 +17,6 @@ export const fallbackNews: PublishedNews[] = [
     published_at: null,
   },
   {
-    id: 'esi-esmg-duel-des-surcotes',
-    category: 'Prochain match',
-    title: 'ESI - ESMG : le duel des surcotés',
-    excerpt: 'DOKUYO contre KOUAO : deux joueurs désignés par les sondages comme les plus surcotés de la compétition. Rendez-vous à 20h au Gymnase du Sud.',
-    body: [
-      'Le Gymnase du Sud s’apprête à accueillir un duel particulier…',
-      '**DOKUYO contre KOUAO.** Deux joueurs pointés du doigt par les sondages comme les plus surcotés de la compétition.',
-      '**RENDEZ-VOUS À 20H pour ce match !**',
-      '**THE LIONS OF ESI - WE PLAY TO WIN.**',
-    ].join('\n\n'),
-    cover_url: null,
-    published_at: null,
-  },
-  {
     id: 'victoire-e-projet-revanche',
     category: 'Match',
     title: 'L’ESI s’impose 57-34 face à l’E. Projet : la revanche est là',

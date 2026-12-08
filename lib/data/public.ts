@@ -1,6 +1,5 @@
-import { unstable_cache } from 'next/cache'
 import { createPublicClient } from '@/lib/supabase/public'
-import { PUBLIC_DATA_TAG } from '@/lib/data/revalidate'
+import { remember } from '@/lib/data/memo'
 
 export type Team = { id: string; name: string; city: string | null; logo_url: string | null; is_esi: boolean }
 export type MatchRow = {
@@ -551,18 +550,16 @@ async function loadPlayerProfile(id: string, filters: { seasonId?: string; round
 }
 
 /*
- * Public reads are cached for 60 s and shared by every visitor: with 10 or
- * 1000 visitors the database sees about the same number of queries. A staff
- * change refreshes them at once (revalidatePublicData). A failed read is never
- * cached: the page falls back to its empty state, as before.
+ * Public reads are kept for at most 60 s in each server's memory and shared by
+ * every visitor: with 10 or 1000 visitors the database sees about the same
+ * number of queries, and data is never more than a minute old (Next's
+ * persistent data cache once kept stale matches for hours). A failed read is
+ * never cached: the page falls back to its empty state, as before.
  */
-const PUBLIC_REVALIDATE_SECONDS = 60
-
 function cachedRead<A extends unknown[], R>(name: string, load: (...args: A) => Promise<R>, fallback: { value: R } | null) {
-  const cached = unstable_cache(load, ['public-data', name], { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [PUBLIC_DATA_TAG] })
   return async (...args: A): Promise<R> => {
     try {
-      return await cached(...args)
+      return await remember(`${name}:${JSON.stringify(args)}`, () => load(...args))
     } catch (error) {
       if (!fallback) throw error
       console.error(`[public-data] ${name} unavailable`, error instanceof Error ? error.message : (error as { code?: string })?.code ?? 'unknown')
